@@ -96,5 +96,6 @@ describe('router', () => {
     expect(parseHash('#/observer/abc')).toEqual({ page: 'pattern', id: 'observer', step: 1 });
     expect(parseHash('')).toEqual({ page: 'home' });
     expect(parseHash('#/')).toEqual({ page: 'home' });
+    expect(parseHash('#/premium')).toEqual({ page: 'premium' });
   });
 });

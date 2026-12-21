@@ -32,3 +32,11 @@ Writing guide: simple everyday examples, short sentences, plain English. Explain
 ## Deploy
 
 It is a static Vite site. On Vercel: **Add New Project → import this repo → Deploy** (framework preset: Vite). No settings needed.
+
+## Premium (interview Q&A)
+
+Interview questions are a paid feature. Free users see one sample question per pattern; the rest are locked with an "Unlock with Premium" prompt that links to `#/premium`.
+
+- Access is decided in `src/premium.ts` (`usePremium()`). Right now nobody is premium in production, because sign-in and payments are not connected yet.
+- In local development, open `http://localhost:5173/?premium=1` to preview the unlocked view (`?premium=0` to turn it off).
+- Important: until answers are served from a backend that checks the subscription, they are still inside the public JavaScript bundle, so a technical user could read them. Moving them behind an API is part of adding payments.

@@ -5,6 +5,7 @@ import { go, patternHref } from '../router';
 import { CodeBlock } from './CodeBlock';
 import { Diagram, flowDuration } from './Diagram';
 import { RichText, inline } from './RichText';
+import { FREE_INTERVIEW_QUESTIONS, PREMIUM_HREF, usePremium } from '../premium';
 
 const AUTOPLAY_READ_MS = 6500;
 
@@ -17,6 +18,7 @@ export function Lesson({ pattern, stepNumber }: { pattern: Pattern; stepNumber: 
   const [playKey, setPlayKey] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [tab, setTab] = useState<Tab>('points');
+  const premium = usePremium();
 
   const goTo = useCallback((i: number) => go(patternHref(pattern.id, Math.min(Math.max(i, 0), total - 1) + 1)), [pattern.id, total]);
   const next = useCallback(() => goTo(index + 1), [goTo, index]);
@@ -162,7 +164,7 @@ export function Lesson({ pattern, stepNumber }: { pattern: Pattern; stepNumber: 
               </button>
             ) : (
               <button className="btn btn-primary" onClick={() => setTab('interview')}>
-                Practise interview questions ↓
+                {premium ? 'Practise interview questions ↓' : 'Try an interview question ↓'}
               </button>
             )}
           </div>
@@ -192,6 +194,7 @@ export function Lesson({ pattern, stepNumber }: { pattern: Pattern; stepNumber: 
             ).map(([id, label]) => (
               <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'is-active' : ''} onClick={() => setTab(id)}>
                 {label}
+                {id === 'interview' && !premium && <span className="pro-pill">PRO</span>}
               </button>
             ))}
           </div>
@@ -250,12 +253,30 @@ export function Lesson({ pattern, stepNumber }: { pattern: Pattern; stepNumber: 
           )}
           {tab === 'interview' && (
             <div className="qa">
-              {pattern.interview.map((qa, i) => (
+              {(premium ? pattern.interview : pattern.interview.slice(0, FREE_INTERVIEW_QUESTIONS)).map((qa, i) => (
                 <details key={i}>
                   <summary>{qa.q}</summary>
                   <p>{inline(qa.a)}</p>
                 </details>
               ))}
+              {!premium && pattern.interview.length > FREE_INTERVIEW_QUESTIONS && (
+                <div className="locked">
+                  {pattern.interview.slice(FREE_INTERVIEW_QUESTIONS).map((qa, i) => (
+                    <div key={i} className="locked-q" aria-hidden>
+                      <span>🔒</span> {qa.q}
+                    </div>
+                  ))}
+                  <div className="locked-cta">
+                    <strong>
+                      {pattern.interview.length - FREE_INTERVIEW_QUESTIONS} more interview questions with model answers
+                    </strong>
+                    <span>Available with Premium, for every pattern.</span>
+                    <a className="btn btn-primary" href={PREMIUM_HREF}>
+                      Unlock with Premium
+                    </a>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </section>

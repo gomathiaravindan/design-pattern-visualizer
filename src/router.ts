@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react';
 
 export type Route =
   | { page: 'home' }
+  | { page: 'premium' }
   | { page: 'pattern'; id: string; step: number };
 
 /** Reads "#/observer/3" style links. Steps in the URL are 1-based. */
 export function parseHash(hash: string): Route {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   if (parts.length === 0) return { page: 'home' };
+  if (parts[0] === 'premium') return { page: 'premium' };
   const step = Number.parseInt(parts[1] ?? '1', 10);
   return { page: 'pattern', id: parts[0], step: Number.isFinite(step) && step > 0 ? step : 1 };
 }

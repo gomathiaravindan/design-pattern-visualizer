@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { allPatterns, categories, categoryBlurb, findEntry, findPattern, patterns } from './patterns';
 import { patternHref, useRoute } from './router';
 import { Lesson } from './components/Lesson';
+import { usePremium } from './premium';
 
 type Theme = 'light' | 'dark';
 
@@ -29,8 +30,12 @@ export default function App() {
 
   useEffect(() => {
     const entry = currentId ? findEntry(currentId) : null;
-    document.title = entry ? `${entry.name} · Pattern Playground` : 'Pattern Playground · Design patterns, step by step';
-  }, [currentId]);
+    document.title = entry
+      ? `${entry.name} · Pattern Playground`
+      : route.page === 'premium'
+        ? 'Premium · Pattern Playground'
+        : 'Pattern Playground · Design patterns, step by step';
+  }, [currentId, route.page]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -41,6 +46,8 @@ export default function App() {
   let content;
   if (route.page === 'home') {
     content = <Home />;
+  } else if (route.page === 'premium') {
+    content = <Premium />;
   } else {
     const pattern = findPattern(route.id);
     const entry = findEntry(route.id);
@@ -69,6 +76,9 @@ export default function App() {
           <span aria-hidden>⌕</span>
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search patterns…" aria-label="Search patterns" />
         </label>
+        <a href="#/premium" className="top-pro">
+          <span className="pro-pill">PRO</span> Premium
+        </a>
         <button className="icon-btn" onClick={toggleTheme} aria-label="Switch light or dark theme" title="Switch theme">
           {theme === 'light' ? '☾' : '☀'}
         </button>
@@ -159,6 +169,53 @@ function ComingSoon({ name, tagline }: { name?: string; tagline?: string }) {
             <p>{p.tagline}</p>
           </a>
         ))}
+      </div>
+    </div>
+  );
+}
+
+function Premium() {
+  const premium = usePremium();
+  return (
+    <div className="premium">
+      <section className="hero">
+        <span className="pro-pill big">PREMIUM</span>
+        <h1>Get interview-ready, pattern by pattern.</h1>
+        <p>
+          Every lesson stays free to learn from. Premium adds the interview practice on top: the questions interviewers
+          actually ask about each pattern, with clear model answers in plain English.
+        </p>
+      </section>
+      <div className="plans">
+        <div className="plan">
+          <h2>Free</h2>
+          <ul className="checklist done">
+            <li>All step-by-step lessons and animated diagrams</li>
+            <li>TypeScript examples with line-by-line highlights</li>
+            <li>Key points, when to use, common mistakes</li>
+            <li>One sample interview question per pattern</li>
+          </ul>
+        </div>
+        <div className="plan plan-pro">
+          <h2>
+            Premium <span className="pro-pill">PRO</span>
+          </h2>
+          <ul className="checklist done">
+            <li>Everything in Free</li>
+            <li>Full interview Q&amp;A for every pattern, with model answers</li>
+            <li>New questions as more patterns are added</li>
+          </ul>
+          {premium ? (
+            <p className="plan-note">You have Premium. Enjoy!</p>
+          ) : (
+            <>
+              <button className="btn btn-primary" disabled>
+                Subscribe (coming soon)
+              </button>
+              <p className="plan-note">Checkout is not switched on yet. Pricing will be shown here.</p>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );
