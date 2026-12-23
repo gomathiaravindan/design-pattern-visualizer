@@ -9,6 +9,11 @@ describe('catalog', () => {
     expect(new Set(allPatterns.map((p) => p.id)).size).toBe(23);
   });
 
+  it('has a full lesson for every pattern', () => {
+    expect(patterns).toHaveLength(23);
+    expect(allPatterns.every((p) => p.ready)).toBe(true);
+  });
+
   it('marks every written pattern as ready', () => {
     for (const p of patterns) {
       expect(allPatterns.find((e) => e.id === p.id)?.ready, p.id).toBe(true);

@@ -9,9 +9,26 @@ import { adapter } from './adapter';
 import { facade } from './facade';
 import { proxy } from './proxy';
 import { command } from './command';
+import { state } from './state';
+import { templateMethod } from './template-method';
+import { iterator } from './iterator';
+import { chainOfResponsibility } from './chain-of-responsibility';
+import { mediator } from './mediator';
+import { memento } from './memento';
+import { visitor } from './visitor';
+import { interpreter } from './interpreter';
+import { abstractFactory } from './abstract-factory';
+import { prototype } from './prototype';
+import { composite } from './composite';
+import { bridge } from './bridge';
+import { flyweight } from './flyweight';
 
 /** Patterns with full lessons. Add new ones here. */
-export const patterns: Pattern[] = [observer, strategy, singleton, factoryMethod, builder, decorator, adapter, facade, proxy, command];
+export const patterns: Pattern[] = [
+  observer, strategy, singleton, factoryMethod, builder, decorator, adapter, facade, proxy, command,
+  state, templateMethod, iterator, chainOfResponsibility, mediator, memento, visitor, interpreter,
+  abstractFactory, prototype, composite, bridge, flyweight,
+];
 
 /** All 23 Gang of Four patterns, so the sidebar shows what is coming. */
 const catalog: PatternStub[] = [
