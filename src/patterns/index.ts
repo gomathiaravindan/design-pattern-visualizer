@@ -1,8 +1,17 @@
 import type { Category, Pattern, PatternStub } from './types';
 import { observer } from './observer';
+import { singleton } from './singleton';
+import { factoryMethod } from './factory-method';
+import { builder } from './builder';
+import { strategy } from './strategy';
+import { decorator } from './decorator';
+import { adapter } from './adapter';
+import { facade } from './facade';
+import { proxy } from './proxy';
+import { command } from './command';
 
 /** Patterns with full lessons. Add new ones here. */
-export const patterns: Pattern[] = [observer];
+export const patterns: Pattern[] = [observer, strategy, singleton, factoryMethod, builder, decorator, adapter, facade, proxy, command];
 
 /** All 23 Gang of Four patterns, so the sidebar shows what is coming. */
 const catalog: PatternStub[] = [
